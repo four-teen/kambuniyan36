@@ -147,12 +147,8 @@ button {cursor:pointer}
 .cta:hover {background:var(--navy)}
 .ribbon {height:5px;background:linear-gradient(90deg,var(--navy) 0 26%,var(--green) 26% 69%,var(--leaf) 69% 100%)}
 main {padding:47px 0 62px}
-.schedule-head {display:flex;justify-content:space-between;align-items:end;gap:18px}
 .schedule-head .eyebrow {color:#4a632e;margin:0 0 5px}
 .schedule-head h2 {font:normal clamp(2.65rem,6vw,4.2rem)/1 var(--serif);letter-spacing:-.055em;color:var(--navy);margin:0 0 9px}
-.schedule-head p {margin:0;color:var(--muted)}
-.print {border:1px solid #839689;background:var(--white);color:var(--forest);border-radius:7px;padding:9px 14px;white-space:nowrap;font-size:.87rem;font-weight:700}
-.print:hover {background:var(--mint)}
 .day-nav {display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:24px 0 16px}
 .day-nav a {background:var(--white);border:1px solid var(--line);border-bottom:3px solid #83a491;border-radius:8px;text-decoration:none;padding:10px 12px;display:flex;flex-direction:column;align-items:center;transition:background .18s,color .18s,border-color .18s}
 .day-nav span {font-size:.72rem;font-weight:700;color:#4b6359}
@@ -262,8 +258,6 @@ footer a {color:var(--lime);white-space:nowrap}
   .identity-text span {font-size:.65rem}
   .identity-text strong {font-size:.78rem}
   .masthead-link {padding-inline:.55rem;font-size:.75rem}
-  .schedule-head {align-items:start}
-  .print {padding:7px;font-size:.74rem}
   .search-row input {flex-basis:100%}
 }
 @media print {
@@ -274,7 +268,7 @@ footer a {color:var(--lime);white-space:nowrap}
   .intro h1 {font-size:38pt}
   .theme {max-width:none;text-wrap:wrap}
   .dates {justify-content:start}
-  .masthead-link,.artwork,.art figcaption::before,.art figcaption::after,.calendar,.ribbon,.cta,.day-nav,.search-row,.print,.back-to-top,footer,#empty {display:none!important}
+  .masthead-link,.artwork,.art figcaption::before,.art figcaption::after,.calendar,.ribbon,.cta,.day-nav,.search-row,.back-to-top,footer,#empty {display:none!important}
   .art {width:auto;margin:8px 0}
   .art figcaption {display:block}
   main {padding:10px 0}
@@ -326,7 +320,10 @@ footer a {color:var(--lime);white-space:nowrap}
 </header>
 
 <main id="program" class="wrap">
-<div class="schedule-head"><div><p class="eyebrow">November 30–December 5</p><h2>Event program</h2><p>All times are in Philippine Standard Time.</p></div><button class="print" type="button" hidden>Print program</button></div>
+<div class="schedule-head">
+  <p class="eyebrow">November 30–December 5</p>
+  <h2>Event program</h2>
+</div>
 <div class="program-layout">
 <div class="program-controls">
 <nav class="day-nav" aria-label="Jump to a program day"><a href="#day-0"><span>Monday</span><strong>Nov 30</strong></a><a href="#day-1"><span>Tuesday</span><strong>Dec 1</strong></a><a href="#day-2"><span>Wednesday</span><strong>Dec 2</strong></a><a href="#day-3"><span>Thursday</span><strong>Dec 3</strong></a><a href="#day-4"><span>Friday</span><strong>Dec 4</strong></a><a href="#day-5"><span>Saturday</span><strong>Dec 5</strong></a></nav>
@@ -380,10 +377,6 @@ document.querySelector('.day-nav').addEventListener('click', event => {
     filterProgram();
   }
 });
-const print = document.querySelector('.print');
-print.hidden = false;
-print.addEventListener('click', () => window.print());
-
 if ('IntersectionObserver' in window) {
   const backToTop = document.querySelector('.back-to-top');
   const hero = document.querySelector('.hero');
